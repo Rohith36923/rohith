@@ -1,0 +1,29 @@
+import random
+
+def guess_game():
+    print("Welcome to the Number Guessing Game!")
+    number = random.randint(1, 100)
+
+    # Predefined guesses (since input() won't work here)
+    guesses = [20, 50, 75, number]  
+
+    attempts = 0
+
+    for guess in guesses:
+        attempts += 1
+        print("Guess:", guess)
+
+        if guess < number:
+            print("Too low!")
+        elif guess > number:
+            print("Too high!")
+        else:
+            print("Correct! You guessed it in", attempts, "attempts.")
+            break
+
+def main():
+    guess_game()
+    print("Game Over")
+
+if __name__ == "__main__":
+    main()
